@@ -7571,6 +7571,25 @@
         time: timeStr,
         date: new Date().toISOString()
       };
+      const STATS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyTDvXyvVWP3YGVv96kHS9K66NaFzeiK70wfpb33WP9PSCDIZgGR3-9xrkj62Hr_2Fg/exec';
+
+fetch(STATS_WEBHOOK_URL, {
+  method: 'POST',
+  mode: 'no-cors',
+  headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+  body: JSON.stringify({
+    code: student.code,
+    name: student.name,
+    grade: student.grade,
+    room: student.room,
+    topic: record.topic,
+    level: selectedLevel,
+    rawScore: totalScore,
+    timeBonus: timeBonus,
+    finalScore: finalScore,
+    elapsedSec: elapsedSec
+  })
+}).catch(() => {});
       prof.attempts.push(record);
       saveProfileStore(prof);
 
